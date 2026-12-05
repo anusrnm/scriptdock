@@ -14,11 +14,11 @@ The library has no application-specific APIs. A host integrates by implementing
 <dependency>
   <groupId>io.scriptdock</groupId>
   <artifactId>scriptdock</artifactId>
-  <version>1.0.0-SNAPSHOT</version>
+  <version>2.0.0</version>
 </dependency>
 ```
 
-Install the snapshot into the local Maven repository:
+Install the library into the local Maven repository:
 
 ```powershell
 mvn clean install
@@ -32,7 +32,7 @@ runtime dependencies resolve:
 ```powershell
 mvn clean package
 Set-Location target
-java -jar scriptdock-1.0.0-SNAPSHOT.jar
+java -jar scriptdock-2.0.0.jar
 ```
 
 Groovy is included as the default JSR-223 engine.
@@ -42,19 +42,19 @@ Groovy is included as the default JSR-223 engine.
 The GitHub Actions release workflow tests and packages the runnable application when you push a
 version tag. Before releasing, set the version in `pom.xml` to the release version (without the
 `-SNAPSHOT` suffix), commit that change, and push a matching tag without a `v` prefix. For example,
-for version `1.0.0`:
+for version `2.0.0`:
 
 ```powershell
-git tag 1.0.0
-git push origin 1.0.0
+git tag 2.0.0
+git push origin 2.0.0
 ```
 
-The workflow creates a GitHub Release with a `scriptdock-1.0.0.zip` asset containing the runnable
+The workflow creates a GitHub Release with a `scriptdock-2.0.0.zip` asset containing the runnable
 JAR and its runtime dependencies. Extract the ZIP and run the JAR from the extracted `scriptdock`
 directory:
 
 ```powershell
-java -jar scriptdock-1.0.0.jar
+java -jar scriptdock-2.0.0.jar
 ```
 
 ## Embed ScriptDock
