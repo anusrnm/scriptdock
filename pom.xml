@@ -11,9 +11,9 @@
   <description>Embeddable and standalone tabbed JSR-223 script console</description>
 
   <properties>
-    <maven.compiler.release>25</maven.compiler.release>
+    <maven.compiler.release>21</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <groovy.version>4.0.33</groovy.version>
+    <groovy.version>6.0.1</groovy.version>
     <junit.version>5.11.4</junit.version>
   </properties>
 

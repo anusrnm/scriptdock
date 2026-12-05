@@ -1,6 +1,6 @@
 # ScriptDock
 
-ScriptDock is a small embeddable Swing script console for Java 25 applications. It provides
+ScriptDock is a small embeddable Swing script console for Java 21 and newer applications. It provides
 multiple editor tabs, per-tab dirty tracking and file handling, Find/Replace, line numbers,
 comment/uncomment line and block actions, Run/Stop controls, output capture, error-line
 highlighting, brace-based code folding, and JSR-223 engine selection.
@@ -171,12 +171,17 @@ was not already streamed to `completed`.
 ## Output and stopping scripts
 
 `Jsr223ScriptRunner` runs each script on a dedicated daemon thread and streams `print`/`println`
-output to the output area as it is written. **Stop** interrupts the script thread. Groovy
-scripts are compiled with `ThreadInterrupt` checks, so loops and closures stop at the next
-check. If a script is still running two seconds after Stop, the runner tries to force the
-thread to stop. Java 20 and later do not support forced thread termination, so on those
-versions a script that ignores interrupts in another engine (or blocks in uninterruptible
-native I/O) may keep running in the background.
+output to the output area as it is written. Custom runners should stream output through the
+listener's `output(String)` method on the Swing Event Dispatch Thread.
+
+**Stop** interrupts the script thread. Groovy scripts are compiled with `ThreadInterrupt` checks,
+so loops and closures stop at the next check. If a script is still running two seconds after Stop,
+the runner attempts to force-stop the thread. Java 21 and newer do not support forced thread
+termination, so this is not a hard-stop guarantee: scripts running in other engines that ignore
+interrupts, or scripts blocked in uninterruptible I/O, may continue running in the background.
+For other engines, make scripts check the interrupt status and use interruptible operations or
+timeouts where possible. If hard cancellation is required, isolate script execution in a separate
+process that can be terminated.
 
 To include variables in **View > Bound Variables**, override `getBindings()` and return the
 current name/value map. Existing custom runners need no changes; the default implementation
